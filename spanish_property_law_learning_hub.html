@@ -1,0 +1,493 @@
+
+<h2 class="sr-only">Spanish property law learning hub — 12-month interactive guide for B1/B2 learners</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.hub{padding:1rem 0 2rem;font-size:14px;color:var(--color-text-primary)}
+.hub-header{margin-bottom:1.5rem}
+.hub-title{font-size:20px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.hub-sub{font-size:13px;color:var(--color-text-secondary)}
+.tab-nav{display:flex;gap:4px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1.5rem;overflow-x:auto;padding-bottom:0}
+.tab-btn{padding:7px 14px;background:transparent;border:0.5px solid transparent;border-bottom:none;border-radius:6px 6px 0 0;cursor:pointer;font-size:12px;color:var(--color-text-secondary);white-space:nowrap;transition:background 0.15s}
+.tab-btn.active{background:var(--color-background-primary);color:var(--color-text-primary);font-weight:500;border-color:var(--color-border-tertiary);border-bottom:1px solid var(--color-background-primary);margin-bottom:-0.5px}
+.tab-btn:hover:not(.active){background:var(--color-background-secondary)}
+.section{display:none}.section.active{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:12px}
+.card-title{font-size:14px;font-weight:500;margin-bottom:8px;color:var(--color-text-primary)}
+.card-sub{font-size:12px;color:var(--color-text-secondary);margin-bottom:10px;line-height:1.5}
+.phase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-bottom:1rem}
+.phase-card{border-radius:var(--border-radius-lg);padding:1rem 1.25rem;border:0.5px solid var(--color-border-tertiary)}
+.phase-header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.phase-badge{padding:2px 10px;border-radius:999px;font-size:11px;font-weight:500}
+.p1b{background:var(--color-background-success);color:var(--color-text-success)}
+.p2b{background:var(--color-background-info);color:var(--color-text-info)}
+.p3b{background:var(--color-background-warning);color:var(--color-text-warning)}
+.p4b{background:var(--color-background-danger);color:var(--color-text-danger)}
+.phase-months{font-size:12px;color:var(--color-text-secondary)}
+.phase-title{font-size:14px;font-weight:500;margin-bottom:6px}
+.phase-items{list-style:none;font-size:12px;color:var(--color-text-secondary);line-height:1.8}
+.phase-items li::before{content:"→ ";color:var(--color-text-tertiary)}
+.vocab-section{margin-bottom:1.5rem}
+.vocab-section-title{font-size:13px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+.vocab-item{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 10px}
+.vocab-es{font-weight:500;font-size:13px;color:var(--color-text-primary)}
+.vocab-en{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.vocab-note{font-size:10px;color:var(--color-text-tertiary);font-style:italic;margin-top:2px}
+.diff-table{width:100%;border-collapse:collapse;font-size:13px}
+.diff-table th{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.04em;padding:6px 10px;text-align:left;border-bottom:0.5px solid var(--color-border-tertiary)}
+.diff-table td{padding:8px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.diff-table tr:last-child td{border-bottom:none}
+.diff-table .es{font-weight:500;color:var(--color-text-primary)}
+.diff-table .la{color:var(--color-text-secondary)}
+.diff-table .note{color:var(--color-text-tertiary);font-style:italic;font-size:12px}
+.step-list{list-style:none}
+.step-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--color-background-info);color:var(--color-text-info);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;margin-top:1px}
+.step-body{flex:1}
+.step-title{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.step-desc{font-size:12px;color:var(--color-text-secondary);margin-top:2px;line-height:1.5}
+.step-tags{margin-top:4px}
+.tag{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:500;margin-right:4px}
+.tag-warn{background:var(--color-background-warning);color:var(--color-text-warning)}
+.tag-info{background:var(--color-background-info);color:var(--color-text-info)}
+.tag-success{background:var(--color-background-success);color:var(--color-text-success)}
+.tag-danger{background:var(--color-background-danger);color:var(--color-text-danger)}
+.dialogue-scenario{margin-bottom:1.5rem}
+.scenario-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px;padding:6px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border-left:3px solid var(--color-border-info)}
+.line{display:flex;gap:8px;margin-bottom:6px;font-size:13px;line-height:1.5}
+.speaker{font-weight:500;font-size:11px;white-space:nowrap;padding-top:1px;min-width:40px}
+.sp-a{color:var(--color-text-info)}
+.sp-c{color:var(--color-text-success)}
+.sp-n{color:var(--color-text-warning)}
+.line-text{color:var(--color-text-primary)}
+.line-tr{color:var(--color-text-tertiary);font-size:11px;font-style:italic}
+.cost-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:12px}
+.cost-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.cost-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.cost-value{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.cost-note{font-size:10px;color:var(--color-text-tertiary);margin-top:2px}
+.tip-box{background:var(--color-background-warning);border:0.5px solid var(--color-border-warning);border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:10px;font-size:12px;color:var(--color-text-warning);line-height:1.6}
+.info-box{background:var(--color-background-info);border:0.5px solid var(--color-border-info);border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:10px;font-size:12px;color:var(--color-text-info);line-height:1.6}
+.resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.resource-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.resource-type{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px}
+.resource-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.resource-desc{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.two-col{grid-template-columns:1fr}.phase-grid{grid-template-columns:1fr}}
+</style>
+
+<div class="hub">
+<div class="hub-header">
+  <div class="hub-title"><i class="ti ti-home" aria-hidden="true" style="margin-right:8px"></i>Castellano para Inmobiliarias — Plan de Aprendizaje</div>
+  <div class="hub-sub">12-month programme · May 2026 → May 2027 · B1/B2 Latin American Spanish base</div>
+</div>
+
+<div class="tab-nav" id="tabNav">
+  <button class="tab-btn active" onclick="switchTab('plan')">El Plan</button>
+  <button class="tab-btn" onclick="switchTab('vocab')">Vocabulario</button>
+  <button class="tab-btn" onclick="switchTab('castellano')">Castellano vs LA</button>
+  <button class="tab-btn" onclick="switchTab('proceso')">El Proceso</button>
+  <button class="tab-btn" onclick="switchTab('dialogos')">Diálogos</button>
+  <button class="tab-btn" onclick="switchTab('recursos')">Recursos</button>
+</div>
+
+<div class="section active" id="tab-plan">
+  <div class="tip-box"><i class="ti ti-info-circle" aria-hidden="true" style="margin-right:6px"></i><strong>Your advantage:</strong> At B1/B2 you already have grammar, pronunciation patterns, and a vocabulary base. This plan focuses on specialised register and bridging Latin American to Castilian. You need vocabulary breadth, not grammar foundations.</div>
+  <div class="phase-grid">
+    <div class="phase-card">
+      <div class="phase-header">
+        <span class="phase-badge p1b">Fase 1</span>
+        <span class="phase-months">Mayo – Julio 2026</span>
+      </div>
+      <div class="phase-title">Castilian Foundations</div>
+      <ul class="phase-items">
+        <li>Castilian pronunciation: ceceo/distinción, vosotros</li>
+        <li>Key vocab swaps: piso, coger, vale, aparcar</li>
+        <li>Register: formal usted vs vosotros</li>
+        <li>Core property types vocabulary</li>
+        <li>Greetings and professional small talk</li>
+        <li>Daily: 20 min RTVE Radio / podcast listening</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-header">
+        <span class="phase-badge p2b">Fase 2</span>
+        <span class="phase-months">Agosto – Octubre 2026</span>
+      </div>
+      <div class="phase-title">Property & Viewing Language</div>
+      <ul class="phase-items">
+        <li>Property features vocabulary (rooms, finishes, orientation)</li>
+        <li>Asking questions on a viewing</li>
+        <li>Property condition & description terms</li>
+        <li>Understanding property listings (Idealista)</li>
+        <li>Dimensions, measurements, floor plans</li>
+        <li>Practice: narrate Idealista listings aloud</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-header">
+        <span class="phase-badge p3b">Fase 3</span>
+        <span class="phase-months">Noviembre 2026 – Enero 2027</span>
+      </div>
+      <div class="phase-title">Legal & Conveyancing</div>
+      <ul class="phase-items">
+        <li>The buying process end-to-end</li>
+        <li>Key documents: escritura, nota simple, arras</li>
+        <li>Taxes: ITP, IVA, AJD, IBI, plusvalía</li>
+        <li>Roles: notario, abogado, gestor, registrador</li>
+        <li>NIE application vocabulary</li>
+        <li>Practice: role-play lawyer consultations</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-header">
+        <span class="phase-badge p4b">Fase 4</span>
+        <span class="phase-months">Febrero – Abril 2027</span>
+      </div>
+      <div class="phase-title">Negotiation & Confidence</div>
+      <ul class="phase-items">
+        <li>Mortgage & financial vocabulary</li>
+        <li>Negotiation phrases and counter-offers</li>
+        <li>Due diligence questions to ask</li>
+        <li>Full dialogue practice scenarios</li>
+        <li>Listening: Spanish property YouTube channels</li>
+        <li>Mock viewing & lawyer meeting roleplay</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Weekly structure (all phases)</div>
+    <div class="two-col">
+      <div>
+        <div style="font-size:12px;color:var(--color-text-secondary);line-height:2">
+          <strong style="font-weight:500">Mon/Wed/Fri</strong> — Vocabulary flashcards (Anki, 15 min)<br>
+          <strong style="font-weight:500">Tue/Thu</strong> — Listening: RTVE, Spanish property podcast (20 min)<br>
+          <strong style="font-weight:500">Saturday</strong> — Reading: browse Idealista listings + narrate aloud<br>
+          <strong style="font-weight:500">Sunday</strong> — Roleplay a scenario from the Diálogos tab
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;color:var(--color-text-secondary);line-height:2">
+          <strong style="font-weight:500">Monthly</strong> — 1× Spanish language exchange partner (Spain-based via Tandem/HelloTalk)<br>
+          <strong style="font-weight:500">Monthly</strong> — Review one section of this guide end-to-end<br>
+          <strong style="font-weight:500">Phase 3+</strong> — Join a Spanish property owners Facebook group to read authentic posts
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="tab-vocab">
+  <div class="vocab-section">
+    <div class="vocab-section-title">Tipos de propiedad — Property types</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vocab-es">piso</span><span class="vocab-en">apartment / flat</span><span class="vocab-note">Spain's primary term; "departamento" in LA</span></div>
+      <div class="vocab-item"><span class="vocab-es">ático</span><span class="vocab-en">penthouse / top-floor apartment</span></div>
+      <div class="vocab-item"><span class="vocab-es">dúplex</span><span class="vocab-en">duplex (two levels)</span></div>
+      <div class="vocab-item"><span class="vocab-es">estudio</span><span class="vocab-en">studio apartment</span></div>
+      <div class="vocab-item"><span class="vocab-es">bajo</span><span class="vocab-en">ground-floor apartment</span></div>
+      <div class="vocab-item"><span class="vocab-es">chalet / villa</span><span class="vocab-en">detached house</span></div>
+      <div class="vocab-item"><span class="vocab-es">chalet adosado</span><span class="vocab-en">terraced / townhouse</span></div>
+      <div class="vocab-item"><span class="vocab-es">chalet pareado</span><span class="vocab-en">semi-detached house</span></div>
+      <div class="vocab-item"><span class="vocab-es">unifamiliar</span><span class="vocab-en">single-family detached home</span></div>
+      <div class="vocab-item"><span class="vocab-es">finca</span><span class="vocab-en">rural property / estate</span></div>
+      <div class="vocab-item"><span class="vocab-es">loft</span><span class="vocab-en">loft conversion</span></div>
+      <div class="vocab-item"><span class="vocab-es">local comercial</span><span class="vocab-en">commercial premises</span></div>
+    </div>
+  </div>
+  <div class="vocab-section">
+    <div class="vocab-section-title">Características — Property features</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vocab-es">dormitorio / habitación</span><span class="vocab-en">bedroom</span><span class="vocab-note">"recámara" in Mexico</span></div>
+      <div class="vocab-item"><span class="vocab-es">cuarto de baño / baño</span><span class="vocab-en">bathroom (with shower/bath)</span></div>
+      <div class="vocab-item"><span class="vocab-es">aseo</span><span class="vocab-en">toilet/WC only (no shower)</span></div>
+      <div class="vocab-item"><span class="vocab-es">salón-comedor</span><span class="vocab-en">open-plan living/dining room</span></div>
+      <div class="vocab-item"><span class="vocab-es">cocina</span><span class="vocab-en">kitchen</span></div>
+      <div class="vocab-item"><span class="vocab-es">terraza</span><span class="vocab-en">terrace (outdoor)</span></div>
+      <div class="vocab-item"><span class="vocab-es">balcón</span><span class="vocab-en">balcony</span></div>
+      <div class="vocab-item"><span class="vocab-es">jardín</span><span class="vocab-en">garden</span></div>
+      <div class="vocab-item"><span class="vocab-es">garaje / plaza de parking</span><span class="vocab-en">garage / parking space</span></div>
+      <div class="vocab-item"><span class="vocab-es">trastero</span><span class="vocab-en">storage room</span><span class="vocab-note">"bodega/cuarto de almacenamiento" in LA</span></div>
+      <div class="vocab-item"><span class="vocab-es">piscina</span><span class="vocab-en">swimming pool</span></div>
+      <div class="vocab-item"><span class="vocab-es">ascensor</span><span class="vocab-en">lift / elevator</span></div>
+      <div class="vocab-item"><span class="vocab-es">armario empotrado</span><span class="vocab-en">built-in wardrobe</span></div>
+      <div class="vocab-item"><span class="vocab-es">calefacción central</span><span class="vocab-en">central heating</span></div>
+      <div class="vocab-item"><span class="vocab-es">calefacción autónoma</span><span class="vocab-en">individual (self-contained) heating</span></div>
+      <div class="vocab-item"><span class="vocab-es">aire acondicionado</span><span class="vocab-en">air conditioning</span></div>
+      <div class="vocab-item"><span class="vocab-es">doble acristalamiento</span><span class="vocab-en">double glazing</span></div>
+      <div class="vocab-item"><span class="vocab-es">tarima flotante</span><span class="vocab-en">laminate / floating floor</span></div>
+      <div class="vocab-item"><span class="vocab-es">parqué</span><span class="vocab-en">parquet wood flooring</span></div>
+      <div class="vocab-item"><span class="vocab-es">suelo de gres / cerámica</span><span class="vocab-en">ceramic / porcelain tile floor</span></div>
+    </div>
+  </div>
+  <div class="vocab-section">
+    <div class="vocab-section-title">Descripción y condición — Description & condition</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vocab-es">exterior</span><span class="vocab-en">faces the street (desirable)</span></div>
+      <div class="vocab-item"><span class="vocab-es">interior</span><span class="vocab-en">faces interior courtyard</span></div>
+      <div class="vocab-item"><span class="vocab-es">luminoso/a</span><span class="vocab-en">bright / full of natural light</span></div>
+      <div class="vocab-item"><span class="vocab-es">orientación sur</span><span class="vocab-en">south-facing</span></div>
+      <div class="vocab-item"><span class="vocab-es">vistas al mar / montaña</span><span class="vocab-en">sea / mountain views</span></div>
+      <div class="vocab-item"><span class="vocab-es">superficie útil</span><span class="vocab-en">usable floor area (m²)</span></div>
+      <div class="vocab-item"><span class="vocab-es">superficie construida</span><span class="vocab-en">total built area (inc. walls)</span></div>
+      <div class="vocab-item"><span class="vocab-es">obra nueva</span><span class="vocab-en">new build</span></div>
+      <div class="vocab-item"><span class="vocab-es">segunda mano</span><span class="vocab-en">resale property</span></div>
+      <div class="vocab-item"><span class="vocab-es">reformado/a</span><span class="vocab-en">fully renovated</span></div>
+      <div class="vocab-item"><span class="vocab-es">a reformar</span><span class="vocab-en">needs renovation</span></div>
+      <div class="vocab-item"><span class="vocab-es">llave en mano</span><span class="vocab-en">move-in ready / turnkey</span></div>
+      <div class="vocab-item"><span class="vocab-es">en buen estado</span><span class="vocab-en">in good condition</span></div>
+      <div class="vocab-item"><span class="vocab-es">comunidad de propietarios</span><span class="vocab-en">owners' community (HOA equivalent)</span></div>
+      <div class="vocab-item"><span class="vocab-es">cuota de comunidad</span><span class="vocab-en">monthly community fee</span></div>
+    </div>
+  </div>
+  <div class="vocab-section">
+    <div class="vocab-section-title">Términos jurídicos — Legal & conveyancing terms</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vocab-es">escritura de compraventa</span><span class="vocab-en">deed of sale</span></div>
+      <div class="vocab-item"><span class="vocab-es">notario/a</span><span class="vocab-en">notary public</span><span class="vocab-note">Mandatory for all property sales in Spain</span></div>
+      <div class="vocab-item"><span class="vocab-es">registro de la propiedad</span><span class="vocab-en">land registry</span></div>
+      <div class="vocab-item"><span class="vocab-es">nota simple</span><span class="vocab-en">land registry extract</span><span class="vocab-note">Shows ownership, charges, size — get this first</span></div>
+      <div class="vocab-item"><span class="vocab-es">contrato de arras</span><span class="vocab-en">preliminary contract / reservation deposit</span></div>
+      <div class="vocab-item"><span class="vocab-es">señal / paga y señal</span><span class="vocab-en">deposit</span></div>
+      <div class="vocab-item"><span class="vocab-es">NIE</span><span class="vocab-en">Foreigner's ID Number</span><span class="vocab-note">Required before any purchase</span></div>
+      <div class="vocab-item"><span class="vocab-es">gestor/a</span><span class="vocab-en">administrative agent / manager</span></div>
+      <div class="vocab-item"><span class="vocab-es">abogado/a</span><span class="vocab-en">lawyer / solicitor</span></div>
+      <div class="vocab-item"><span class="vocab-es">tasación</span><span class="vocab-en">property valuation / survey</span></div>
+      <div class="vocab-item"><span class="vocab-es">cargas</span><span class="vocab-en">charges / encumbrances</span></div>
+      <div class="vocab-item"><span class="vocab-es">libre de cargas</span><span class="vocab-en">free of charges / unencumbered</span></div>
+      <div class="vocab-item"><span class="vocab-es">usufructo</span><span class="vocab-en">right of usufruct / life interest</span></div>
+      <div class="vocab-item"><span class="vocab-es">servidumbre</span><span class="vocab-en">easement / right of way</span></div>
+      <div class="vocab-item"><span class="vocab-es">catastro</span><span class="vocab-en">cadastral registry (tax authority record)</span></div>
+      <div class="vocab-item"><span class="vocab-es">referencia catastral</span><span class="vocab-en">cadastral reference number</span></div>
+      <div class="vocab-item"><span class="vocab-es">cédula de habitabilidad</span><span class="vocab-en">habitability certificate</span></div>
+      <div class="vocab-item"><span class="vocab-es">certificado energético</span><span class="vocab-en">energy performance certificate</span></div>
+      <div class="vocab-item"><span class="vocab-es">licencia de primera ocupación</span><span class="vocab-en">first occupation licence (new builds)</span></div>
+    </div>
+  </div>
+  <div class="vocab-section">
+    <div class="vocab-section-title">Impuestos — Taxes (critical vocabulary)</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vocab-es">ITP</span><span class="vocab-en">Transfer tax (resale properties)</span><span class="vocab-note">6–10% depending on region</span></div>
+      <div class="vocab-item"><span class="vocab-es">IVA</span><span class="vocab-en">VAT (new-build properties)</span><span class="vocab-note">10% on residential</span></div>
+      <div class="vocab-item"><span class="vocab-es">AJD</span><span class="vocab-en">Stamp duty (Actos Jurídicos Documentados)</span><span class="vocab-note">~1–1.5%, applies on new builds</span></div>
+      <div class="vocab-item"><span class="vocab-es">IBI</span><span class="vocab-en">Council rates / property tax (annual)</span><span class="vocab-note">Check vendor is up to date</span></div>
+      <div class="vocab-item"><span class="vocab-es">plusvalía municipal</span><span class="vocab-en">Municipal capital gains tax</span><span class="vocab-note">Paid by seller on land value increase</span></div>
+      <div class="vocab-item"><span class="vocab-es">comunidad autónoma</span><span class="vocab-en">Autonomous community</span><span class="vocab-note">Tax rates vary by region</span></div>
+    </div>
+  </div>
+  <div class="vocab-section">
+    <div class="vocab-section-title">Financiación — Financial & mortgage</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vocab-es">hipoteca</span><span class="vocab-en">mortgage</span></div>
+      <div class="vocab-item"><span class="vocab-es">entrada</span><span class="vocab-en">down payment / deposit</span></div>
+      <div class="vocab-item"><span class="vocab-es">cuota mensual</span><span class="vocab-en">monthly payment</span></div>
+      <div class="vocab-item"><span class="vocab-es">tipo de interés fijo</span><span class="vocab-en">fixed interest rate</span></div>
+      <div class="vocab-item"><span class="vocab-es">tipo de interés variable</span><span class="vocab-en">variable interest rate</span></div>
+      <div class="vocab-item"><span class="vocab-es">euríbor</span><span class="vocab-en">Euribor (benchmark rate)</span></div>
+      <div class="vocab-item"><span class="vocab-es">TAE</span><span class="vocab-en">APR (annual percentage rate)</span></div>
+      <div class="vocab-item"><span class="vocab-es">precio de venta</span><span class="vocab-en">asking price</span></div>
+      <div class="vocab-item"><span class="vocab-es">oferta</span><span class="vocab-en">offer</span></div>
+      <div class="vocab-item"><span class="vocab-es">contraoferta</span><span class="vocab-en">counter-offer</span></div>
+      <div class="vocab-item"><span class="vocab-es">financiación</span><span class="vocab-en">financing</span></div>
+      <div class="vocab-item"><span class="vocab-es">gastos de notaría</span><span class="vocab-en">notary fees</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="tab-castellano">
+  <div class="info-box"><i class="ti ti-speakerphone" aria-hidden="true" style="margin-right:6px"></i><strong>Your Latin American Spanish is a strong foundation.</strong> The differences below are largely vocabulary, pronunciation, and a few grammar habits. Spanish professionals will understand you perfectly — your goal is to understand <em>them</em> and use the local register to build rapport.</div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="card-title">Pronunciation: The key difference — La distinción</div>
+    <div class="card-sub">In Spain (outside parts of Andalucía and the Canary Islands), the letters <strong>c</strong> (before e/i) and <strong>z</strong> are pronounced like the English "th" in <em>think</em>. This is called <em>la distinción</em>. There is no "ceceo" — that is a myth about all Spaniards lisping. It is simply a different phoneme.</div>
+    <div class="two-col">
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px">
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em">Latin American</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);line-height:2">precio → "pre-SYO"<br>notario → "no-TA-ryo"<br>once → "ON-se"</div>
+      </div>
+      <div style="background:var(--color-background-info);border-radius:var(--border-radius-md);padding:12px">
+        <div style="font-size:11px;color:var(--color-text-info);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em">Castilian (Spain)</div>
+        <div style="font-size:13px;color:var(--color-text-info);line-height:2">precio → "pre-THYO"<br>notario → same (no 'c'/'z')<br>once → "ON-the"</div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="card-title">Vosotros — The second person plural you must learn</div>
+    <div class="card-sub">Latin American Spanish uses <em>ustedes</em> for all plural "you" contexts. In Spain, <em>vosotros/vosotras</em> is used for informal plural, and <em>ustedes</em> is reserved for formal settings. In property and legal contexts you will hear vosotros constantly in agency offices.</div>
+    <div class="two-col">
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;font-size:13px;line-height:2;color:var(--color-text-secondary)">
+        <div style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.04em">Latin American</div>
+        ¿Ustedes quieren ver el piso?<br>¿Cuándo vienen ustedes?
+      </div>
+      <div style="background:var(--color-background-info);border-radius:var(--border-radius-md);padding:12px;font-size:13px;line-height:2;color:var(--color-text-info)">
+        <div style="font-size:11px;color:var(--color-text-info);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.04em;opacity:0.7">Castilian</div>
+        ¿Vosotros queréis ver el piso?<br>¿Cuándo venís vosotros?
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Key vocabulary differences — most relevant to property & daily life</div>
+    <table class="diff-table">
+      <thead><tr><th>Castilian (Spain)</th><th>Latin American</th><th>Context / note</th></tr></thead>
+      <tbody>
+        <tr><td class="es">piso</td><td class="la">departamento / apartamento</td><td class="note">Most common property term you'll use daily</td></tr>
+        <tr><td class="es">coger el autobús</td><td class="la">tomar el autobús</td><td class="note"><em>Coger</em> is completely normal in Spain (to take, grab) — not vulgar</td></tr>
+        <tr><td class="es">aparcar</td><td class="la">estacionar / parquear</td><td class="note">To park a car</td></tr>
+        <tr><td class="es">conducir</td><td class="la">manejar</td><td class="note">To drive</td></tr>
+        <tr><td class="es">ordenador</td><td class="la">computadora / computador</td><td class="note">Computer (laptop = "portátil")</td></tr>
+        <tr><td class="es">vale / de acuerdo</td><td class="la">bueno / está bien / listo</td><td class="note"><em>Vale</em> = OK, heard constantly in Spain</td></tr>
+        <tr><td class="es">tío / tía</td><td class="la">tipo / chica (informal)</td><td class="note">Informal "guy/girl" — agents use this among themselves</td></tr>
+        <tr><td class="es">fontanero</td><td class="la">plomero</td><td class="note">Plumber (useful for property discussions)</td></tr>
+        <tr><td class="es">trastero</td><td class="la">bodega / cuarto de almacenamiento</td><td class="note">Storage room — listed on property specs</td></tr>
+        <tr><td class="es">comunidad (de propietarios)</td><td class="la">consorcio / condominio (fees)</td><td class="note">Owners' community and monthly fee</td></tr>
+        <tr><td class="es">hacer puente</td><td class="la">fin de semana largo</td><td class="note">Long weekend — relevant for scheduling viewings</td></tr>
+        <tr><td class="es">a ver</td><td class="la">a ver (same!)</td><td class="note">Used very frequently in Spain as a filler — "let's see, well..."</td></tr>
+        <tr><td class="es">venga</td><td class="la">(not used this way)</td><td class="note">Spain-specific: "OK/alright/come on" — you'll hear this constantly</td></tr>
+        <tr><td class="es">guay</td><td class="la">chévere / bacán / chido / chulo</td><td class="note">Informal "great/cool" — agents use it</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="card-title">Register: how to address agents and lawyers</div>
+    <div class="card-sub" style="line-height:1.8">
+      On first contact: always use <strong>usted</strong> — this is respectful and expected in professional settings.<br>
+      Once rapport is established, agents in Spain switch to <em>tú</em> quite quickly (faster than Latin America). Follow their lead.<br>
+      With notaries and lawyers: remain in <em>usted</em> throughout.<br>
+      Emails: open with <em>"Estimado/a señor/a [Apellido]:"</em> or <em>"Me dirijo a usted en relación con..."</em>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="tab-proceso">
+  <div class="tip-box"><i class="ti ti-alert-triangle" aria-hidden="true" style="margin-right:6px"></i><strong>Crucial:</strong> Always appoint an independent <em>abogado</em> (not the agency's recommended lawyer). Their job is to represent <em>you</em>. Budget ~1–2% of purchase price for legal fees. Do NOT sign a contrato de arras without legal review.</div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="card-title">El proceso de compra — The buying process</div>
+    <ul class="step-list">
+      <li class="step-item"><div class="step-num">1</div><div class="step-body"><div class="step-title">Obtener el NIE — Get your NIE</div><div class="step-desc">The <em>Número de Identidad de Extranjero</em> is mandatory before signing anything. Apply at the Spanish Consulate in Melbourne (Consulado General de España) or at a <em>comisaría de policía</em> with a <em>jefatura de extranjería</em> in Spain. Allow 4–6 weeks in Australia.</div><div class="step-tags"><span class="tag tag-warn">Do before trip</span><span class="tag tag-info">Consulate Melbourne</span></div></div></li>
+      <li class="step-item"><div class="step-num">2</div><div class="step-body"><div class="step-title">Abrir cuenta bancaria española — Open a Spanish bank account</div><div class="step-desc">Required to pay purchase costs and taxes. Recommended: Santander, BBVA, CaixaBank. Some can be opened as a non-resident online. You'll need your NIE and passport.</div><div class="step-tags"><span class="tag tag-info">Non-resident account</span></div></div></li>
+      <li class="step-item"><div class="step-num">3</div><div class="step-body"><div class="step-title">Buscar propiedades — Property search</div><div class="step-desc">Main portals: <em>Idealista.es</em>, <em>Fotocasa.es</em>, <em>Habitaclia.es</em> (Catalonia). Agents are called <em>agencias inmobiliarias</em> or <em>inmobiliarias</em>. Individual agents are <em>agentes inmobiliarios</em>.</div><div class="step-tags"><span class="tag tag-success">Online research</span></div></div></li>
+      <li class="step-item"><div class="step-num">4</div><div class="step-body"><div class="step-title">Visitar propiedades — View properties</div><div class="step-desc">Your May 2027 trip. Arrange viewings in advance (<em>concertar una visita</em>). A single viewing trip should aim for 8–15 properties to calibrate your understanding of the market.</div><div class="step-tags"><span class="tag tag-success">May 2027 trip</span></div></div></li>
+      <li class="step-item"><div class="step-num">5</div><div class="step-body"><div class="step-title">Hacer una oferta — Make an offer</div><div class="step-desc">Can be verbal initially (<em>oferta verbal</em>). Agents will take your offer to the vendor (<em>vendedor</em>). Negotiate from asking price — 5–10% below is typical in Spain. Counter-offer = <em>contraoferta</em>.</div><div class="step-tags"><span class="tag tag-warn">Negotiate!</span></div></div></li>
+      <li class="step-item"><div class="step-num">6</div><div class="step-body"><div class="step-title">Contratar un abogado independiente — Appoint your lawyer</div><div class="step-desc">Do this before signing anything. Your lawyer will review the <em>nota simple</em>, check for <em>cargas</em> (debts/charges), verify the <em>IBI</em> is paid, check planning status, and draft or review the <em>contrato de arras</em>.</div><div class="step-tags"><span class="tag tag-danger">Critical step</span></div></div></li>
+      <li class="step-item"><div class="step-num">7</div><div class="step-body"><div class="step-title">Firmar el contrato de arras — Sign the preliminary contract</div><div class="step-desc">Typically 10% of the purchase price paid as a deposit. If you (the buyer) pull out, you lose the deposit. If the vendor pulls out, they must pay you <em>el doble</em> (double) in compensation. This makes the deal binding.</div><div class="step-tags"><span class="tag tag-danger">10% deposit</span><span class="tag tag-warn">Legal review first</span></div></div></li>
+      <li class="step-item"><div class="step-num">8</div><div class="step-body"><div class="step-title">Gestionar la financiación — Arrange mortgage (if needed)</div><div class="step-desc">Non-residents typically borrow up to 70% LTV. Banks require the <em>tasación</em> (valuation). Allow 4–6 weeks. Term <em>subrogación</em> = assuming the vendor's existing mortgage.</div><div class="step-tags"><span class="tag tag-info">If applicable</span></div></div></li>
+      <li class="step-item"><div class="step-num">9</div><div class="step-body"><div class="step-title">Firmar la escritura ante notario — Sign the deed at the notary</div><div class="step-desc">Both parties sign the <em>escritura pública de compraventa</em>. Balance is paid (usually by <em>cheque bancario</em> or wire transfer). Keys (<em>llaves</em>) are handed over. The notary verifies identity and legality.</div><div class="step-tags"><span class="tag tag-success">Completion day</span><span class="tag tag-info">Notario</span></div></div></li>
+      <li class="step-item"><div class="step-num">10</div><div class="step-body"><div class="step-title">Pagar los impuestos — Pay taxes</div><div class="step-desc">Resale (<em>segunda mano</em>): pay <em>ITP</em> within 30 days. New build (<em>obra nueva</em>): pay <em>IVA</em> (10%) + <em>AJD</em> (1–1.5%). Your gestor or lawyer handles the tax forms.</div><div class="step-tags"><span class="tag tag-danger">30-day deadline</span></div></div></li>
+      <li class="step-item"><div class="step-num">11</div><div class="step-body"><div class="step-title">Inscribir en el Registro de la Propiedad — Register the title</div><div class="step-desc">Your lawyer/gestor files the <em>escritura</em> at the land registry (<em>Registro de la Propiedad</em>). Takes 2–8 weeks. Until registered, the property is legally yours but the title is not yet public record.</div><div class="step-tags"><span class="tag tag-info">Post-completion</span></div></div></li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">Costes aproximados para el comprador — Approximate buyer costs</div>
+    <div class="cost-grid">
+      <div class="cost-card"><div class="cost-label">ITP (resale)</div><div class="cost-value">6–10%</div><div class="cost-note">Varies by <em>comunidad autónoma</em></div></div>
+      <div class="cost-card"><div class="cost-label">IVA + AJD (new build)</div><div class="cost-value">11–12%</div><div class="cost-note">10% IVA + ~1.5% AJD</div></div>
+      <div class="cost-card"><div class="cost-label">Notary fees</div><div class="cost-value">~0.5–1%</div><div class="cost-note">Gastos de notaría</div></div>
+      <div class="cost-card"><div class="cost-label">Land registry</div><div class="cost-value">~0.2–0.5%</div><div class="cost-note">Gastos de registro</div></div>
+      <div class="cost-card"><div class="cost-label">Lawyer fees</div><div class="cost-value">~1–2%</div><div class="cost-note">Honorarios de abogado</div></div>
+      <div class="cost-card"><div class="cost-label">Agency commission</div><div class="cost-value">Seller pays</div><div class="cost-note">Usually paid by vendor in Spain</div></div>
+    </div>
+    <div style="font-size:12px;color:var(--color-text-secondary);margin-top:4px">Total budget for purchase costs on a resale: allow <strong>10–13%</strong> on top of the purchase price. For new builds: <strong>12–14%</strong>.</div>
+  </div>
+</div>
+
+<div class="section" id="tab-dialogos">
+  <div class="info-box">All dialogues use Castilian register. <span class="sp-a" style="font-weight:500">Agente/Abogado/Notario</span> in blue, <span class="sp-c" style="font-weight:500">Cliente (you)</span> in green. Translation provided for each line.</div>
+  
+  <div class="dialogue-scenario">
+    <div class="scenario-title"><i class="ti ti-building-store" aria-hidden="true" style="margin-right:6px;vertical-align:-1px"></i>Escenario 1: Primera visita a la agencia</div>
+    <div class="line"><span class="speaker sp-c">Tú:</span><div><div class="line-text">Buenos días. Estoy interesada en comprar una propiedad en esta zona y me gustaría saber qué tienen disponible.</div><div class="line-tr">Good morning. I'm interested in buying a property in this area and I'd like to know what you have available.</div></div></div>
+    <div class="line"><span class="speaker sp-a">Agente:</span><div><div class="line-text">Buenos días, claro. ¿Tiene algún tipo de propiedad en mente? ¿Piso, chalet, ático...?</div><div class="line-tr">Of course. Do you have any particular type of property in mind? Apartment, house, penthouse...?</div></div></div>
+    <div class="line"><span class="speaker sp-c">Tú:</span><div><div class="line-text">Busco un piso de dos o tres dormitorios, preferiblemente con terraza y plaza de garaje. El presupuesto máximo es de trescientos mil euros.</div><div class="line-tr">I'm looking for a 2 or 3 bedroom apartment, preferably with a terrace and parking space. My maximum budget is €300,000.</div></div></div>
+    <div class="line"><span class="speaker sp-a">Agente:</span><div><div class="line-text">Perfecto. ¿Tiene preferencia de zona o de orientación?</div><div class="line-tr">Great. Do you have a preferred neighbourhood or orientation?</div></div></div>
+    <div class="line"><span class="speaker sp-c">Tú:</span><div><div class="line-text">Preferiblemente orientación sur o este, luminoso y exterior. Y que tenga ascensor, si es posible.</div><div class="line-tr">Preferably south or east facing, bright, and street-facing. And with a lift if possible.</div></div></div>
+  </div>
+
+  <div class="dialogue-scenario">
+    <div class="scenario-title"><i class="ti ti-door-enter" aria-hidden="true" style="margin-right:6px;vertical-align:-1px"></i>Escenario 2: Durante la visita al piso</div>
+    <div class="line"><span class="speaker sp-c">Tú:</span><div><div class="line-text">¿Cuántos metros cuadrados tiene el piso exactamente?</div><div class="line-tr">How many square metres is the apartment exactly?</div></div></div>
+    <div class="line"><span class="speaker sp-a">Agente:</span><div><div class="line-text">Tiene ochenta y cinco metros útiles y noventa y siete construidos.</div><div class="line-tr">It has 85 usable square metres and 97 built.</div></div></div>
+    <div class="line"><span class="speaker sp-c">Tú:</span><div><div class="line-text">¿Y cuánto son los gastos de comunidad mensuales?</div><div class="line-tr">And how much are the monthly community fees?</div></div></div>
+    <div class="line"><span class="speaker sp-a">Agente:</span><div><div class="line-text">Son ciento treinta euros al mes, que incluyen la limpieza del portal, el ascensor y la piscina.</div><div class="line-tr">It's €130 per month, which includes the communal entrance, lift and pool maintenance.</div></div></div>
+    <div class="line"><span class="speaker sp-c">Tú:</span><div><div class="line-text">¿Cuándo se construyó el edificio? ¿Ha habido alguna reforma reciente?</div><div class="line-tr">When was the building built? Have there been any recent renovations?</div></div></div>
+    <div class="line"><span class="speaker sp-a">Agente:</span><div><div class="line-text">El edificio es de los años noventa, pero se rehabilitó la fachada en dos mil diecinueve.</div><div class="line-tr">The building is from the 90s, but the façade was renovated in 2019.</div></div></div>
+    <div class="line"><span class="speaker sp-c">Tú:</span><div><div class="line-text">¿Está libre de cargas? ¿Tiene hipoteca pendiente?</div><div class="line-tr">Is it free of charges? Is there an outstanding mortgage?</div></div></div>
+    <div class="line"><span class="speaker sp-a">Agente:</span><div><div class="line-text">Sí, el propietario canceló la hipoteca el año pasado. Se puede comprobar en la nota simple.</div><div class="line-tr">Yes, the owner paid off the mortgage last year. You can verify this in the land registry extract.</div></div></div>
+  </div>
+
+  <div class="dialogue-scenario">
+    <div class="scenario-title"><i class="ti ti-currency-euro" aria-hidden="true" style="margin-right:6px;vertical-align:-1px"></i>Escenario 3: Negociando el precio</div>
+    <div class="line"><span class="speaker sp-c">Tú:</span><div><div class="line-text">El piso me interesa mucho, pero el precio me parece un poco elevado para la zona. ¿Hay margen para negociar?</div><div class="line-tr">I'm very interested in the apartment, but the price seems a little high for the area. Is there room to negotiate?</div></div></div>
+    <div class="line"><span class="speaker sp-a">Agente:</span><div><div class="line-text">Podemos trasladar su oferta al propietario. ¿Qué cantidad tendría en mente?</div><div class="line-tr">We can pass your offer on to the owner. What figure did you have in mind?</div></div></div>
+    <div class="line"><span class="speaker sp-c">Tú:</span><div><div class="line-text">Estaría dispuesta a ofrecer doscientos setenta y cinco mil euros, incluyendo la plaza de garaje.</div><div class="line-tr">I would be prepared to offer €275,000, including the parking space.</div></div></div>
+    <div class="line"><span class="speaker sp-a">Agente:</span><div><div class="line-text">De acuerdo, lo consulto con el propietario y le llamo mañana. ¿Me puede dejar un número de contacto?</div><div class="line-tr">Understood. I'll check with the owner and call you tomorrow. Can you leave me a contact number?</div></div></div>
+  </div>
+
+  <div class="dialogue-scenario">
+    <div class="scenario-title"><i class="ti ti-scale" aria-hidden="true" style="margin-right:6px;vertical-align:-1px"></i>Escenario 4: Primera reunión con el abogado</div>
+    <div class="line"><span class="speaker sp-c">Tú:</span><div><div class="line-text">Buenos días. Me gustaría contratar sus servicios para gestionar la compraventa de un piso.</div><div class="line-tr">Good morning. I'd like to engage your services to handle the purchase of an apartment.</div></div></div>
+    <div class="line"><span class="speaker sp-a">Abogado:</span><div><div class="line-text">Por supuesto. Lo primero es solicitar la nota simple del registro para comprobar la titularidad y las posibles cargas.</div><div class="line-tr">Of course. The first step is to request the land registry extract to verify ownership and any charges.</div></div></div>
+    <div class="line"><span class="speaker sp-c">Tú:</span><div><div class="line-text">¿Qué impuestos tendré que pagar como compradora?</div><div class="line-tr">What taxes will I have to pay as the buyer?</div></div></div>
+    <div class="line"><span class="speaker sp-a">Abogado:</span><div><div class="line-text">Al tratarse de una vivienda de segunda mano, pagará el ITP. En esta comunidad autónoma es el ocho por ciento del precio escriturado.</div><div class="line-tr">Since it's a resale property, you'll pay ITP. In this region it's 8% of the declared purchase price.</div></div></div>
+    <div class="line"><span class="speaker sp-c">Tú:</span><div><div class="line-text">¿Y cuánto son sus honorarios por llevar la operación completa?</div><div class="line-tr">And what are your fees for managing the whole transaction?</div></div></div>
+    <div class="line"><span class="speaker sp-a">Abogado:</span><div><div class="line-text">Cobramos el uno por ciento del precio de compra más IVA, con un mínimo de mil quinientos euros.</div><div class="line-tr">We charge 1% of the purchase price plus VAT, with a minimum fee of €1,500.</div></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Frases de emergencia — Useful phrases for any situation</div>
+    <div class="two-col" style="font-size:13px;line-height:2.2;color:var(--color-text-secondary)">
+      <div>
+        ¿Podría repetirlo más despacio, por favor? <span style="color:var(--color-text-tertiary);font-style:italic;font-size:11px">Could you repeat that more slowly?</span><br>
+        No he entendido bien. ¿Me lo puede explicar? <span style="color:var(--color-text-tertiary);font-style:italic;font-size:11px">I didn't quite understand. Could you explain?</span><br>
+        ¿Tiene eso por escrito? <span style="color:var(--color-text-tertiary);font-style:italic;font-size:11px">Do you have that in writing?</span><br>
+        Necesito consultarlo con mi abogado. <span style="color:var(--color-text-tertiary);font-style:italic;font-size:11px">I need to consult my lawyer on that.</span>
+      </div>
+      <div>
+        ¿Podría enviarme eso por correo electrónico? <span style="color:var(--color-text-tertiary);font-style:italic;font-size:11px">Could you send me that by email?</span><br>
+        ¿Cuál es el plazo para...? <span style="color:var(--color-text-tertiary);font-style:italic;font-size:11px">What is the deadline for...?</span><br>
+        Todavía no he tomado una decisión. <span style="color:var(--color-text-tertiary);font-style:italic;font-size:11px">I haven't made a decision yet.</span><br>
+        ¿Puede proporcionarme la documentación? <span style="color:var(--color-text-tertiary);font-style:italic;font-size:11px">Can you provide me with the documentation?</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="tab-recursos">
+  <div class="card" style="margin-bottom:12px">
+    <div class="card-title">Immersion resources — specifically for Castilian Spanish</div>
+    <div class="resource-grid">
+      <div class="resource-card"><div class="resource-type">Radio / Podcast</div><div class="resource-name">RTVE Radio Nacional</div><div class="resource-desc">Spain's public radio — clear, standard Castilian. Free via app or web.</div></div>
+      <div class="resource-card"><div class="resource-type">TV / Video</div><div class="resource-name">RTVE à la Carta</div><div class="resource-desc">Free streaming of Spanish public TV. News and documentaries are ideal for register.</div></div>
+      <div class="resource-card"><div class="resource-type">YouTube</div><div class="resource-name">Español con Juan</div><div class="resource-desc">Castilian-specific lessons. Also: "dreaming spanish" for comprehensible input.</div></div>
+      <div class="resource-card"><div class="resource-type">Property Portals</div><div class="resource-name">Idealista.es / Fotocasa.es</div><div class="resource-desc">Browse listings weekly and read descriptions aloud. Best vocabulary immersion.</div></div>
+      <div class="resource-card"><div class="resource-type">Language Exchange</div><div class="resource-name">Tandem / HelloTalk</div><div class="resource-desc">Find Spain-based partners. Specify you want property/legal conversation topics.</div></div>
+      <div class="resource-card"><div class="resource-type">Flashcards</div><div class="resource-name">Anki (custom deck)</div><div class="resource-desc">Build a deck from this guide's vocabulary. 15 min daily review, spaced repetition.</div></div>
+      <div class="resource-card"><div class="resource-type">Property Blog</div><div class="resource-name">Spanish Property Insight</div><div class="resource-desc">English-language guide to buying in Spain. Good for process understanding before vocab.</div></div>
+      <div class="resource-card"><div class="resource-type">Legal Reference</div><div class="resource-name">Notariado.org</div><div class="resource-desc">Spain's notary body website — official terminology and process guides in Spanish.</div></div>
+      <div class="resource-card"><div class="resource-type">Community</div><div class="resource-name">Expatica Spain / Facebook groups</div><div class="resource-desc">"British Expats in Spain", "Aussies in Spain" — authentic buying experiences, terminology in context.</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Monthly milestones — measure your progress</div>
+    <div style="font-size:13px;color:var(--color-text-secondary);line-height:2.2">
+      <strong style="color:var(--color-text-primary);font-weight:500">Month 3:</strong> Can switch between tutear and formal usted comfortably. Recognise vosotros verb forms when heard. Know 50 property-type vocabulary items.<br>
+      <strong style="color:var(--color-text-primary);font-weight:500">Month 6:</strong> Can read an Idealista listing and extract all key information. Can describe a property using correct Castilian terms. Know the basic buying process step-by-step.<br>
+      <strong style="color:var(--color-text-primary);font-weight:500">Month 9:</strong> Understand all tax acronyms (ITP, IVA, AJD, IBI, plusvalía). Can articulate the difference between contrato de arras and escritura. Know what to ask a lawyer in Spanish.<br>
+      <strong style="color:var(--color-text-primary);font-weight:500">Month 12:</strong> Can conduct a full property viewing in Spanish, make a verbal offer, ask all due diligence questions, and hold a first meeting with a lawyer — all in Castilian.
+    </div>
+  </div>
+  <div style="margin-top:12px;text-align:center">
+    <button onclick="sendPrompt('Can you create a printable Anki flashcard deck with the 60 most important Spanish property vocabulary terms from this guide?')" style="margin-right:8px;font-size:13px">Generate Anki flashcards ↗</button>
+    <button onclick="sendPrompt('Can you give me a mock viewing conversation practice in Spanish for me to try responding to, based on the dialogues in the learning hub?')" style="font-size:13px">Start a practice dialogue ↗</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+function switchTab(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
